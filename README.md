@@ -414,9 +414,97 @@ pyvision -m 00
 | **Exercise** | `ex5` |
 | **Directory** | `python_module_03/ex5/` |
 | **File(s)** | `ft_data_stream.py` |
+| **Function / Class** | `gen_event()`, `consume_event(events)` |
+| **Description** | Infinite generator of random `(player, action)` events: prints 1000 of them, builds a list of 10, then consumes that list in random order until it is empty |
+| **Concepts** | Generators, `yield`, `next()`, `typing.Generator`, `random.choice()`, `list.pop()` |
+
+</details>
+
+<details>
+<summary><b>ex6</b> — ft_data_alchemist.py</summary>
+
+| | |
+|---|---|
+| **Exercise** | `ex6` |
+| **Directory** | `python_module_03/ex6/` |
+| **File(s)** | `ft_data_alchemist.py` |
 | **Function / Class** | — |
-| **Description** | 🚧 In progress |
-| **Concepts** | Generators, `yield` |
+| **Description** | Capitalizes a list of player names, keeps only the ones already capitalized, gives each player a random score, then keeps the scores above the average |
+| **Concepts** | List comprehensions, dict comprehensions, filtering with `if`, `str.capitalize()`, `str.isupper()`, `dict.items()` |
+
+</details>
+
+### python_module_04 — Digital Preservation in the Cyber Archives
+
+<details>
+<summary><b>ex0</b> — ft_ancient_text.py</summary>
+
+| | |
+|---|---|
+| **Exercise** | `ex0` |
+| **Directory** | `python_module_04/ex0/` |
+| **File(s)** | `ft_ancient_text.py` |
+| **Function / Class** | — |
+| **Description** | Opens the file given as argument, prints its content, then closes it; prints an error if the file cannot be opened |
+| **Concepts** | `open()`, `read()`, `close()`, `typing.IO`, `FileNotFoundError`, `PermissionError`, `IsADirectoryError` |
+
+</details>
+
+<details>
+<summary><b>ex1</b> — ft_archive_creation.py</summary>
+
+| | |
+|---|---|
+| **Exercise** | `ex1` |
+| **Directory** | `python_module_04/ex1/` |
+| **File(s)** | `ft_archive_creation.py` |
+| **Function / Class** | — |
+| **Description** | Reads a file, adds a `#` at the end of every line, then saves the result in a new file whose name is asked to the user |
+| **Concepts** | `str.splitlines()`, `open(..., 'w')`, `write()` |
+
+</details>
+
+<details>
+<summary><b>ex2</b> — ft_stream_management.py</summary>
+
+| | |
+|---|---|
+| **Exercise** | `ex2` |
+| **Directory** | `python_module_04/ex2/` |
+| **File(s)** | `ft_stream_management.py` |
+| **Function / Class** | — |
+| **Description** | Same as ex1, but reads the file name from `sys.stdin`, and sends usage and error messages to `sys.stderr` (including when the new file cannot be written) |
+| **Concepts** | `sys.stdin`, `sys.stdout`, `sys.stderr`, `print(..., file=...)`, `flush()` |
+
+</details>
+
+<details>
+<summary><b>ex3</b> — ft_vault_security.py</summary>
+
+| | |
+|---|---|
+| **Exercise** | `ex3` |
+| **Directory** | `python_module_04/ex3/` |
+| **File(s)** | `ft_vault_security.py` |
+| **Function / Class** | `secure_archive(file_name, action, content)` |
+| **Description** | Reads (`r`) or writes (`w`) a file safely and returns a `(success, content or error message)` tuple instead of crashing |
+| **Concepts** | `with` statement (context manager), `OSError`, default arguments, returning a tuple |
+
+</details>
+
+### python_module_05bis — Packages, Environments and the Alchemist’s Toolchain
+
+<details>
+<summary><b>ex0</b> — construct.py / loading.py</summary>
+
+| | |
+|---|---|
+| **Exercise** | `ex0` |
+| **Directory** | `python_module_05bis/ex0/` |
+| **File(s)** | `construct.py`<br>`loading.py`<br>`requirements.txt`<br>`pyproject.toml` |
+| **Function / Class** | `in_venv()` |
+| **Description** | `construct.py` tells whether it runs inside a virtual environment and shows where packages are installed. `loading.py` checks that `pandas` and `numpy` are installed, prints their versions, and explains how to install them with pip or Poetry |
+| **Concepts** | Virtual environments (`venv`), `sys.prefix` / `sys.base_prefix`, `site.getsitepackages()`, `importlib.import_module()`, `importlib.metadata.version()`, `requirements.txt`, Poetry and `pyproject.toml` |
 
 </details>
 
@@ -449,3 +537,11 @@ pyvision -m 00
 - [W3Schools (dict.values())](https://www.w3schools.com/python/ref_dictionary_values.asp)
 - [GeeksForGeeks (list())](https://www.geeksforgeeks.org/python/python-lists/)
 - [GeeksForGeeks (yield)](https://www.geeksforgeeks.org/python/python-yield-keyword/)
+- [W3Schools (open())](https://www.w3schools.com/python/ref_func_open.asp)
+- [TutorialPoint (close())](https://www.tutorialspoint.com/python/file_close.htm)
+- [GeeksforGeeks (write())](https://www.geeksforgeeks.org/python/writing-to-file-in-python/)
+- [GeeksforGeeks (with statement)](https://www.geeksforgeeks.org/python/with-statement-in-python/)
+- [GeeksforGeeks Virtual Environnement](https://www.geeksforgeeks.org/python/determining-if-python-is-running-in-a-virtualenv/)
+- [GeeksforGeeks External modules](https://www.geeksforgeeks.org/python/external-modules-in-python/)
+- [GeeksforGeeks Requirement file](https://www.geeksforgeeks.org/python/how-to-create-requirements-txt-file-in-python/)
+- [GeeksforGeeks Importlib](https://www.geeksforgeeks.org/python/importlib-package-in-python/)
