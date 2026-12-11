@@ -2,8 +2,10 @@ import sys
 import os
 import site
 
+
 def in_venv() -> bool:
     return sys.prefix != sys.base_prefix
+
 
 if __name__ == "__main__":
     if in_venv():
@@ -20,11 +22,11 @@ if __name__ == "__main__":
     else:
         print("LABORATORY STATUS: You are working in the open\n")
         print(f"Current Python {sys.executable}")
-        print(f"Virtual Environement: None detected\n")
+        print("Virtual Environement: None detected\n")
         print("WARNING: You are in the global environment!")
         print("Every reagent you install here leaks into the whole system.\n")
         print("To seal the laboratory, run:")
         print("python3 -m venv lab_venv")
         print("source lab_env/bin/activate # On Unix")
-        print("lab_env\Scripts\activate # On Windows\n")
+        print("lab_env\\Scripts\\activate # On Windows\n")
         print("Then run this program again.")
