@@ -545,3 +545,4 @@ pyvision -m 00
 - [GeeksforGeeks External modules](https://www.geeksforgeeks.org/python/external-modules-in-python/)
 - [GeeksforGeeks Requirement file](https://www.geeksforgeeks.org/python/how-to-create-requirements-txt-file-in-python/)
 - [GeeksforGeeks Importlib](https://www.geeksforgeeks.org/python/importlib-package-in-python/)
+- [Csatlas Import own file in Python](https://csatlas.com/python-import-file-module/)
