@@ -1,7 +1,8 @@
-import light_spellbook
+from . import light_spellbook
 
 
 def validate_ingredients(ingredients: str) -> str:
-    if ingredients.lower() in light_spellbook.light_spell_allowed_ingredients():
-        return f"{ingredients} - VALID"
+    for allowed in light_spellbook.light_spell_allowed_ingredients():
+        if allowed in ingredients.lower():
+            return f"{ingredients} - VALID"
     return f"{ingredients} - INVALID"
