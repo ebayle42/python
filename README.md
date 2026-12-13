@@ -508,6 +508,76 @@ pyvision -m 00
 
 </details>
 
+<details>
+<summary><b>ex1</b> — oracle.py</summary>
+
+| | |
+|---|---|
+| **Exercise** | `ex1` |
+| **Directory** | `python_module_05bis/ex1/` |
+| **File(s)** | `oracle.py`<br>`requirements.txt`<br>`.env.example`<br>`.gitignore` |
+| **Function / Class** | `load_shell_vars()`, `load_env()`, `load_defaults()`, `check_hardcoded()`, `check_gitignore()`, `check_overrides()`, `main()` |
+| **Description** | Loads the configuration (`MATRIX_MODE`, `DATABASE_URL`, `API_KEY`, `LOG_LEVEL`, `ZION_ENDPOINT`) by priority: shell variables, then `.env`, then default values. Shows every value in `development` mode and only a summary otherwise, then runs security checks: no secret hardcoded in the source, `.env` ignored by git, shell overrides applied |
+| **Concepts** | Environment variables, `os.environ` / `os.getenv()`, `python-dotenv` (`load_dotenv()`), `.env` / `.env.example`, `.gitignore`, `dict.setdefault()`, `all()` / `any()` |
+
+</details>
+
+<details>
+<summary><b>Alembic</b> — ft_alembic_0.py / ft_alembic_1.py</summary>
+
+| | |
+|---|---|
+| **Exercise** | `ft_alembic_0`, `ft_alembic_1` |
+| **Directory** | `python_module_05bis/` |
+| **File(s)** | `ft_alembic_0.py`<br>`ft_alembic_1.py`<br>`elements.py`<br>`alchemy/__init__.py`<br>`alchemy/elements.py` |
+| **Function / Class** | `create_fire()`, `create_water()`, `create_earth()`, `create_air()` |
+| **Description** | `ft_alembic_0` imports a plain module (`elements.py`). `ft_alembic_1` imports the `alchemy` package: only `create_air()` is exposed by `__init__.py`, so calling `alchemy.create_earth()` raises an `AttributeError` |
+| **Concepts** | Modules vs packages, `import`, `__init__.py`, `__all__`, what a package exposes |
+
+</details>
+
+<details>
+<summary><b>Distillation</b> — ft_distillation_0.py</summary>
+
+| | |
+|---|---|
+| **Exercise** | `ft_distillation_0` |
+| **Directory** | `python_module_05bis/` |
+| **File(s)** | `ft_distillation_0.py`<br>`alchemy/potions.py` |
+| **Function / Class** | `healing_potion()`, `strength_potion()` |
+| **Description** | Imports a submodule directly (`from alchemy import potions`) and brews potions mixing elements from the package and from the root `elements.py` |
+| **Concepts** | `from package import module`, accessing a submodule, importing from several places |
+
+</details>
+
+<details>
+<summary><b>Transmutation</b> — ft_transmutation_0.py</summary>
+
+| | |
+|---|---|
+| **Exercise** | `ft_transmutation_0` |
+| **Directory** | `python_module_05bis/` |
+| **File(s)** | `ft_transmutation_0.py`<br>`alchemy/transmutation/__init__.py`<br>`alchemy/transmutation/recipes.py` |
+| **Function / Class** | `lead_to_gold()` |
+| **Description** | Uses a nested subpackage through its full path (`alchemy.transmutation.recipes`); `recipes.py` mixes a relative import (`from .. import elements`) and an absolute one (`from alchemy import potions`) |
+| **Concepts** | Subpackages, dotted import paths, relative imports (`.` / `..`) vs absolute imports |
+
+</details>
+
+<details>
+<summary><b>Kaboom</b> — ft_kaboom_0.py / ft_kaboom_1.py</summary>
+
+| | |
+|---|---|
+| **Exercise** | `ft_kaboom_0`, `ft_kaboom_1` |
+| **Directory** | `python_module_05bis/` |
+| **File(s)** | `ft_kaboom_0.py`<br>`ft_kaboom_1.py`<br>`alchemy/grimoire/light_spellbook.py`<br>`alchemy/grimoire/light_validator.py`<br>`alchemy/grimoire/dark_spellbook.py`<br>`alchemy/grimoire/dark_validator.py` |
+| **Function / Class** | `light_spell_record()`, `dark_spell_record()`, `validate_ingredients()` |
+| **Description** | Two spellbooks that depend on their validator, which depends back on the spellbook. The light side imports the module (`from . import ...`) so the cycle works; the dark side imports a name (`from .dark_spellbook import ...`) from a partially initialized module, so `ft_kaboom_1` crashes with an `ImportError` |
+| **Concepts** | Circular imports, partially initialized modules, `import module` vs `from module import name`, local imports inside a function |
+
+</details>
+
 ## Resources
 
 - [pyvision](https://www.github.com/ebayle42/pyvision/) by [ebayle42](https://www.github.com/ebayle42)
@@ -546,3 +616,7 @@ pyvision -m 00
 - [GeeksforGeeks Requirement file](https://www.geeksforgeeks.org/python/how-to-create-requirements-txt-file-in-python/)
 - [GeeksforGeeks Importlib](https://www.geeksforgeeks.org/python/importlib-package-in-python/)
 - [Csatlas Import own file in Python](https://csatlas.com/python-import-file-module/)
+- [PyPI (python-dotenv)](https://pypi.org/project/python-dotenv/)
+- [Python docs (Packages)](https://docs.python.org/3/tutorial/modules.html#packages)
+- [Python docs (Intra-package references)](https://docs.python.org/3/tutorial/modules.html#intra-package-references)
+- [RealPython (Absolute vs Relative imports)](https://realpython.com/absolute-vs-relative-python-imports/)
