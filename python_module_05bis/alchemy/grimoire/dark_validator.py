@@ -1,0 +1,8 @@
+import dark_spellbook
+
+
+def validate_ingredients(ingredients: str) -> str:
+    for allowed in dark_spellbook.dark_spell_allowed_ingredients():
+        if allowed in ingredients.lower():
+            return f"{ingredients} - VALID"
+    return f"{ingredients} - INVALID"
