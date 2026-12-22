@@ -1,28 +1,11 @@
 from abc import ABC, abstractmethod
-import typing
 from typing import Any
 
-class DataStream():
-    def __init__(self) -> None:
-        self.processor: list[DataProcessor] = []
-        self._proc_counter: int
-
-    def register_processor(self, proc: DataProcessor) -> None:
-        if proc is DataProcessor:
-            self.processor.append(proc)
-
-    def process_stream(self, stream: list[typing.Any]) -> None:
-        for element in stream:
-            pass
-
-    def print_processor_stats(self) -> None:
-        print(f"{self._proc_counter()}")
 
 class DataProcessor(ABC):
     def __init__(self) -> None:
         self._counter: int = 0
         self.data: list[tuple[int, str]] = []
-
 
     name: str
 
@@ -42,8 +25,39 @@ class DataProcessor(ABC):
             raise ValueError("Error: empty list of data")
         return self.data.pop(0)
 
+
+class DataStream():
+    def __init__(self) -> None:
+        self.processor: list[DataProcessor] = []
+
+    def register_processor(self, proc: DataProcessor) -> None:
+        if isinstance(proc, DataProcessor):
+            self.processor.append(proc)
+
+    def process_stream(self, stream: list[Any]) -> None:
+        for element in stream:
+            handled = False
+            for proc in self.processor:
+                if proc.validate(element):
+                    proc.ingest(element)
+                    handled = True
+                    break
+            if not handled:
+                print(f"DataStream error - "
+                      f"Can't process element in stream: {element}")
+
+    def print_processors_stats(self) -> None:
+        print("== DataStream statistics ==")
+        if len(self.processor) == 0:
+            print("No processor found, no data\n")
+        for proc in self.processor:
+            print(f"{proc.name}: total {proc.return_counter()} "
+                  f"items processed, remaining {len(proc.data)}"
+                  f" on processor")
+
+
 class NumericProcessor(DataProcessor):
-    name:str = "Numeric Processor"
+    name: str = "Numeric Processor"
 
     def validate(self, data: Any) -> bool:
         if isinstance(data, (int, float)):
@@ -129,46 +143,48 @@ class LogProcessor(DataProcessor):
 
 
 def main() -> None:
-    print("=== Code Nexus - Data Processor ===\n")
-    print("Testing Numeric Processor...")
-    p1 = NumericProcessor()
-    print(f" Trying to validate input '42': {p1.validate(42)}")
-    print(f" Trying to validate input 'Hello': {p1.validate("Hello")}")
-    print(" Test invalid ingestion of string 'foo' without prior validation:")
-    try:
-        p1.ingest("foo")  # type: ignore[arg-type]
-    except ValueError as error:
-        print(f" Got exception: {error}")
-    numbers: list[int | float] = [1, 2, 3, 4, 5]
-    p1.ingest(numbers)
-    print(f" Processing data: {numbers}")
-    print(" Extracting 3 values...")
-    for _ in range(0, 3):
-        index, value = p1.output()
-        print(f" Numeric value {index}: {value}")
-    print("\nTesting Text Processor...")
-    t1 = TextProcessor()
-    print(f" Trying to validate input '42': {t1.validate(42)}")
-    texts: list[str] = ['Hello', 'Nexus', 'World']
-    t1.ingest(texts)
-    print(f" Processing data: {texts}")
-    print(" Extracting 1 value...")
-    for _ in range(0, 1):
-        index, value = t1.output()
-        print(f" Text value {index}: {value}")
-    print("\nTesting Log Processor...")
-    l1 = LogProcessor()
-    print(f" Trying to validate input 'Hello': {l1.validate("Hello")}")
-    logs: list[dict[str, str]] = [
-        {'log_level': 'NOTICE', 'log_message': 'Connection to server'},
-        {'log_level': 'ERROR', 'log_message': 'Unauthorized access!!'},
+    print("=== Code Nexus - Data Stream ===\n")
+    s1 = DataStream()
+    num = NumericProcessor()
+    txt = TextProcessor()
+    log = LogProcessor()
+    print("Initialize Data Stream...")
+    s1.print_processors_stats()
+    print("Registering Numeric Processor\n")
+    list_processor = [
+        'Hello world',
+        [3.14, -1, 2.71],
+        [
+            {
+                'log_level': 'WARNING',
+                'log_message': 'Telnet access! Use ssh instead',
+            },
+            {
+                'log_level': 'INFO',
+                'log_message': 'User wil is connected',
+            },
+        ],
+        42,
+        ['Hi', 'five'],
     ]
-    print(f" Processing data: {logs}")
-    print(f" Extracting {len(logs)} values...")
-    l1.ingest(logs)
-    for _ in logs:
-        index, text = l1.output()
-        print(f" Log entry {index}: {text}")
+    s1.register_processor(num)
+    print(f"Send first batch of data on stream: {list_processor}")
+    s1.process_stream(list_processor)
+    s1.print_processors_stats()
+    print("\nRegistering other data processors")
+    print("Send the same batch again")
+    s1.register_processor(txt)
+    s1.register_processor(log)
+    s1.process_stream(list_processor)
+    s1.print_processors_stats()
+    print("\nConsume some elements from the data processors: "
+          "Numeric 3, Text 2, Log 1")
+    for _ in range(0, 3):
+        num.output()
+    for _ in range(0, 2):
+        txt.output()
+    log.output()
+    s1.print_processors_stats()
 
 
 if __name__ == "__main__":
